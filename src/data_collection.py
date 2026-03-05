@@ -2,20 +2,15 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.optim.swa_utils import AveragedModel
-from models import PolicyNet, ValueNet, ValueNetOnline
+from models import PolicyNet, ValueNetOnline
 import matplotlib.pyplot as plt
-from torch.utils.data import TensorDataset, DataLoader
 
 import gymnasium as gym
-from gymnasium import logger as gymlogger
 # from gym.wrappers import Monitor
 # gymlogger.set_level(40) #error only
 import numpy as np
-import logging
 import pandas as pd
 
-from pyvirtualdisplay import Display
-from gym.envs.box2d.lunar_lander import heuristic
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 

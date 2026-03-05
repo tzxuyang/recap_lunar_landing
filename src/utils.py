@@ -1,7 +1,6 @@
 import torch
 import torch.nn as nn
 import torch.optim as optim
-from torch.optim.swa_utils import AveragedModel
 from models import PolicyNet, ValueNet, ValueNetOnline
 import matplotlib.pyplot as plt
 from torch.utils.data import TensorDataset, DataLoader
@@ -15,11 +14,7 @@ import logging
 import pandas as pd
 import random
 
-from pyvirtualdisplay import Display
-from gym.envs.box2d.lunar_lander import heuristic
 from matplotlib.animation import FuncAnimation
-from pyvirtualdisplay import Display
-from IPython.display import HTML, clear_output
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 

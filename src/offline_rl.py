@@ -3,22 +3,18 @@ import torch.nn as nn
 import torch.nn.functional as F
 import torch.optim as optim
 from torch.optim.swa_utils import AveragedModel
-from models import PolicyNet, ValueNet, ValueNetOnline
+from models import PolicyNet, ValueNet
 import matplotlib.pyplot as plt
 from torch.utils.data import TensorDataset, DataLoader
 
 import gymnasium as gym
-from gymnasium import logger as gymlogger
 # from gym.wrappers import Monitor
 # gymlogger.set_level(40) #error only
 import numpy as np
-import logging
 import pandas as pd
-import random
 
-from pyvirtualdisplay import Display
-from gym.envs.box2d.lunar_lander import heuristic
-from utils import render, run_policy_episode, weighted_shuffle, partial_shuffle
+
+from utils import run_policy_episode
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -331,7 +327,7 @@ if __name__ == "__main__":
 
     # Train the policy net
     policy_net = PolicyNet(num_obs=8, num_layers=3, num_act=4)
-    policy_net.load_state_dict(torch.load('models/policy_net.pth'))
+    # policy_net.load_state_dict(torch.load('models/policy_net.pth'))
     policy_net.to(device)
     print("---------------------------------------------------SFT-----------------------------------------------------------")
     policy_model, reward_sum = train_policy_batch(discrete_env, policy_net, value_model.value_net, df_sorted, model_path='models/policy_net_sft.pth', num_epoch = 4, policy_learning_rate = 0.0002, num_layers = 3, rl = False)

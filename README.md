@@ -1,7 +1,7 @@
 # Collect lunar landing data
 * Use simple DDPG RL method to run lunar landing experiment. Collect both successful and failed trials
 ``` 
-python src/data_collection
+python src/data_collection.py
 ```
 * All the episodes are saved in "data/episodes_collection.parquet", with following columns
 'episode': episode index,
