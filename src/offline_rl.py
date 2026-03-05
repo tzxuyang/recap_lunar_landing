@@ -335,7 +335,7 @@ if __name__ == "__main__":
     policy_net.load_state_dict(torch.load('models/policy_net_sft.pth'))
     policy_net.to(device)
     print("----------------------------------------------------RL-----------------------------------------------------------")
-    policy_model, reward_sum = train_policy_batch(discrete_env, policy_net, value_model.value_net, df_sorted, model_path='models/policy_net_rl.pth', num_epoch = 10, policy_learning_rate = 0.00002, num_layers = 3, rl = True)
+    policy_model, reward_sum = train_policy_batch(discrete_env, policy_net, value_model.value_net, df_sorted, model_path='models/policy_net_rl.pth', num_epoch = 12, policy_learning_rate = 0.00002, num_layers = 3, rl = True)
     x1 = [i for i in range(len(reward_sum))]
     plt.figure()
     window_size = 10

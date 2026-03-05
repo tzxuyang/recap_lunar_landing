@@ -3,6 +3,8 @@
 conda create -n recap python=3.11.14
 conda activate recap
 pip install -r requirements.txt
+pip install --upgrade gymnasium
+pip install gymnasium[box2d]
 ```
 
 # Collect lunar landing data
