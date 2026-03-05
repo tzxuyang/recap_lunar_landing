@@ -1,3 +1,10 @@
+# Setup environment
+```
+conda create -n recap python=3.11.14
+conda activate recap
+pip install -r requirements.txt
+```
+
 # Collect lunar landing data
 * Use simple DDPG RL method to run lunar landing experiment. Collect both successful and failed trials
 ``` 
@@ -44,14 +51,10 @@ advantage = torch.clamp(advantage, min=0)
 * Loss function
     weighted_loss = (CrossEntropyLoss * advantage).mean()
 
-# Evaluate base model, SFT model, RL model
+# Evaluate SFT model, RL model
 ```
 python src/eval_model.py
 ```
-* Base model
-  * success rate: 0
-  * steps: 688.342
-
 * SFT model
   * success rate: 0.798
   * steps: 299.688
@@ -59,3 +62,8 @@ python src/eval_model.py
 * RL model
   * success rate: 0.958
   * steps: 274.803
+
+# Visual RECAP result
+```
+python src/show_recap_performance.py
+```
