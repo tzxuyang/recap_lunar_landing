@@ -9,7 +9,7 @@ from utils import run_policy_episode
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-TEST_EPISODES = 1000
+TEST_EPISODES = 5000
 
 if __name__=="__main__":
     test_env = gym.make("LunarLander-v3", render_mode='rgb_array')

@@ -58,12 +58,12 @@ advantage = torch.clamp(advantage, min=0)
 python src/eval_model.py
 ```
 * SFT model
-  * success rate: 0.798
-  * steps: 299.688
+  * success rate: 0.858
+  * steps: 304.154
 
 * RL model
-  * success rate: 0.958
-  * steps: 274.803
+  * success rate: 0.969
+  * steps: 227.363
 
 # Visual RECAP result
 ```
